@@ -1,0 +1,3 @@
+USB C Vs USB B
+
+USB 1/2 or 3?
