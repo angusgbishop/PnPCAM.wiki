@@ -9,4 +9,5 @@ The solutions I've considered are below;
 * NXP IMXRT1062
 * Espressif ESP32(+-S2)
 * Omnivision OV580
+* STMicroelectronics STM32H723VET6
 
