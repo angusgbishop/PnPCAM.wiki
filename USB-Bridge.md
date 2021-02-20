@@ -1,13 +1,22 @@
+# Introduction
 As no sensor outputs directly to USB (That I know of) some sort of bridge is needed between the sensor and USB.
 
-The constraints are low-cost + small-size. 
+The constraints are low-cost + small-size. The solutions I've considered are below;
 
-The solutions I've considered are below;
-
+#### Dedicated IC's
 * FTDI FT602Q
-* Cypress CYUSB306X
-* NXP IMXRT1062
-* Espressif ESP32(+-S2)
-* Omnivision OV580
-* STMicroelectronics STM32H723VET6
+* Cypress CYUSB306X <- Not used due to difficulty laying out 2 BGA IC's on a small 4 layer board without blind/buried vias.
+* Omnivision OV580 <- Not available in low volumes.
+#### Microcontrollers
+* Espressif ESP32(+-S2) <- Maximum pixel clock of 40Mhz - Too low for useful integration with HD sensors.
+* STMicroelectronics STM32H723VET6 
+* NXP IMXRT1062 <- More expensive than the STM & BGA issues as per CYUSB306X
 
+# FT602
+The FT602 is a neat little IC that does a fairly good job of bridging parallel video data into USB. However it has some fairly large issues, seemingly stemming from the assumption that this will be used in conjunction with an FPGA.
+
+* Pixel clock is driven at one of two fixed frequencies, 66Mhz or 100Mhz.
+* Does not master I2C bus
+
+
+# STMicroelectronics STM32H723VET6
