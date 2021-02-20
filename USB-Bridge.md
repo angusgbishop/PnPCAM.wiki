@@ -13,10 +13,15 @@ The constraints are low-cost + small-size. The solutions I've considered are bel
 * NXP IMXRT1062 <- More expensive than the STM & BGA issues as per CYUSB306X
 
 # FT602
-The FT602 is a neat little IC that does a fairly good job of bridging parallel video data into USB. However it has some fairly large issues, seemingly stemming from the assumption that this will be used in conjunction with an FPGA.
+The FT602 is a neat little IC that does a fairly good job of bridging parallel video data into USB. However it has some fairly large issues for this application, seemingly stemming from the assumption that this will be used in conjunction with an FPGA.
 
 * Pixel clock is driven at one of two fixed frequencies, 66Mhz or 100Mhz.
 * Does not master I2C bus
-
+* Complex system of frame start signalling.
 
 # STMicroelectronics STM32H723VET6
+The STM32H723VET6 is a very powerful DSP microcontroller. Available in an LQFP-100 package, it can sit neatly underneath the image sensor.
+
+Although this device is much more flexible it does have downsides;
+* Power consumption is potentially much higher (2.5W vs ~1W)
+* Full software stack must be developed.
