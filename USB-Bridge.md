@@ -25,3 +25,4 @@ The STM32H723VET6 is a very powerful DSP microcontroller. Available in an LQFP-1
 Although this device is much more flexible it does have downsides;
 * Power consumption is potentially much higher (2.5W vs ~1W)
 * Full software stack must be developed.
+* Integrated USB PHY only capable of running at 12MB/s, insufficent data rate without compression or an external High speed PHY
